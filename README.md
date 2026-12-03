@@ -1,0 +1,57 @@
+# LearningPlaywright4x
+
+A collection of Playwright and TypeScript examples for learning browser automation. The examples cover basic tests, test annotations, code generation, browser/context/page usage, and locator/navigation commands.
+
+## Requirements
+
+- Node.js and npm
+- The browsers used by the Playwright projects (Chromium, Firefox, and WebKit)
+
+## Setup
+
+Install the project dependencies and browser binaries:
+
+```bash
+npm ci
+npx playwright install
+```
+
+## Run the tests
+
+Run all tests:
+
+```bash
+npx playwright test
+```
+
+Run tests in one browser project:
+
+```bash
+npx playwright test --project=chromium
+```
+
+Run tests with visible browser windows:
+
+```bash
+npx playwright test --headed
+```
+
+The configured browser projects are Chromium, Firefox, and WebKit. Test results are reported with Playwright's HTML reporter. To open the report after a run:
+
+```bash
+npx playwright show-report
+```
+
+Some examples visit external websites, so those tests require an internet connection.
+
+## Project layout
+
+```text
+tests/
+  01_Playwright_Basic/                       # Basic test and page examples
+  02_Test_Annotations/                       # Playwright test annotations
+  03_Playwright_Codegen/                     # Codegen examples
+  04_BCP_Browser_BrowserContext_Page/        # Browser, context, and page examples
+  05_Locator_Commands/                       # Locator and navigation examples
+playwright.config.ts                         # Test discovery and browser projects
+```

@@ -44,12 +44,21 @@ npx playwright show-report
 
 Some examples visit external websites, so those tests require an internet connection.
 
-## Navigation example
+## Selected examples
 
-`tests/05_Locator_Commands/10_TC_Navigation.spec.ts` navigates to the Testing Academy multiple-element-filter page. It uses a 4.5-second navigation timeout, waits for the page's `load` event, and sends `https://google.com` as the referrer. Run it in Chromium with:
+The navigation example, `tests/05_Locator_Commands/10_TC_Navigation.spec.ts`, opens the Testing Academy multiple-element-filter page. It uses a 4.5-second navigation timeout, waits for the page's `load` event, and sends `https://google.com` as the referrer.
 
 ```bash
 npx playwright test tests/05_Locator_Commands/10_TC_Navigation.spec.ts --project=chromium
+```
+
+The code-generation example, `tests/03_Playwright_Codegen/05_TTA_Cart_Codegen.spec.ts`, interacts with the Testing Academy cart page and checks the invalid-login error. The VWO locator example, `tests/05_Locator_Commands/11_Project_VWO.spec.ts`, submits sample login values and logs the page's notification message.
+
+Run either example individually:
+
+```bash
+npx playwright test tests/03_Playwright_Codegen/05_TTA_Cart_Codegen.spec.ts --project=chromium
+npx playwright test tests/05_Locator_Commands/11_Project_VWO.spec.ts --project=chromium
 ```
 
 ## Project layout

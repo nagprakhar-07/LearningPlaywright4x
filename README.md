@@ -44,6 +44,14 @@ npx playwright show-report
 
 Some examples visit external websites, so those tests require an internet connection.
 
+## Navigation example
+
+`tests/05_Locator_Commands/10_TC_Navigation.spec.ts` navigates to the Testing Academy multiple-element-filter page. It uses a 4.5-second navigation timeout, waits for the page's `load` event, and sends `https://google.com` as the referrer. Run it in Chromium with:
+
+```bash
+npx playwright test tests/05_Locator_Commands/10_TC_Navigation.spec.ts --project=chromium
+```
+
 ## Project layout
 
 ```text

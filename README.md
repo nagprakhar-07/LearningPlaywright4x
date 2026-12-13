@@ -61,6 +61,23 @@ npx playwright test tests/03_Playwright_Codegen/05_TTA_Cart_Codegen.spec.ts --pr
 npx playwright test tests/05_Locator_Commands/11_Project_VWO.spec.ts --project=chromium
 ```
 
+The additional locator examples cover VWO's free-trial form, Wingify sign-in, and the Cura appointment form. The cart examples under `tests/06_Playwright_Locators/` exercise accessible locators and a locked-out login response.
+
+## Session storage
+
+The examples in `tests/07_Session_Storage/` demonstrate saving and reusing a Wingify login session. Set `VWO_USER` and `VWO_PASS` in your local environment before running `SessionStorage.ts`; the dashboard tests expect the generated `user-session.json` file and a valid account session. Keep credentials and session state local—`.env` and `user-session.json` are excluded from Git.
+
+## Screenshots and reports
+
+`tests/08_CustomReporter/17_TTACart_CurtomReporter.spec.ts` attaches a screenshot after each test step, including steps that fail. Open the HTML report after running it to inspect the step attachments:
+
+```bash
+npx playwright test tests/08_CustomReporter/17_TTACart_CurtomReporter.spec.ts --project=chromium
+npx playwright show-report
+```
+
+The companion `17_TTACart_CurtomReporter.ts` demonstrates enabling screenshots, video, and traces. Since it does not match Playwright's default `*.spec.ts`/`*.test.ts` discovery pattern, run the `.spec.ts` file above to execute the example. Playwright's configured reporter remains the built-in HTML reporter.
+
 ## Project layout
 
 ```text
@@ -69,6 +86,9 @@ tests/
   02_Test_Annotations/                       # Playwright test annotations
   03_Playwright_Codegen/                     # Codegen examples
   04_BCP_Browser_BrowserContext_Page/        # Browser, context, and page examples
-  05_Locator_Commands/                       # Locator and navigation examples
+  05_Locator_Commands/                       # Locator, navigation, and VWO examples
+  06_Playwright_Locators/                    # Locator examples for VWO, Cura, and TTA
+  07_Session_Storage/                        # Save and reuse authenticated browser state
+  08_CustomReporter/                         # Per-step screenshot attachments and artifacts
 playwright.config.ts                         # Test discovery and browser projects
 ```
